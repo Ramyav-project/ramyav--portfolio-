@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ramya V — Computer Science and Engineering student, aspiring software developer.">
+  <title>Ramya V | Software Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0916; --surface: #171124; --surface2: #201832;
+      --purple: #a78bfa; --purple2: #7c3aed; --pink: #e9a8ff;
+      --text: #f7f3ff; --muted: #b9aecb; --line: rgba(205,181,255,.16);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body { margin: 0; color: var(--text); background:
+      radial-gradient(ellipse at 80% 0%, rgba(124,58,237,.20), transparent 35%),
+      radial-gradient(ellipse at 0% 35%, rgba(167,139,250,.10), transparent 30%), var(--bg);
+      font-family: "DM Sans", sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(18px);
+      background: rgba(13,9,22,.78); border-bottom: 1px solid var(--line); }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font: 700 1.2rem "Space Grotesk"; letter-spacing: -.04em; }
+    .brand span { color: var(--purple); }
+    .navlinks { display: flex; gap: 25px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover, .social a:hover { color: var(--pink); }
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 55px; padding: 90px 0 75px; }
+    .eyebrow { color: var(--pink); text-transform: uppercase; letter-spacing: .18em; font-size: .76rem; font-weight: 700; }
+    h1,h2,h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.12; }
+    h1 { font-size: clamp(3.2rem, 7vw, 5.7rem); letter-spacing: -.065em; margin: 18px 0; }
+    h1 span { color: var(--purple); }
+    .hero p { max-width: 650px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 12px; font-weight: 700; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { color: #160d25; border: 0; background: linear-gradient(110deg, var(--purple), var(--pink)); }
+    .btn:hover { transform: translateY(-3px); }
+    .hero-card { border: 1px solid var(--line); border-radius: 28px; padding: 30px; background: linear-gradient(145deg, rgba(167,139,250,.17), rgba(32,24,50,.8)); box-shadow: 0 25px 80px rgba(0,0,0,.25); }
+    .avatar { width: 112px; height: 112px; display: grid; place-items: center; border-radius: 28px; font: 700 2.7rem "Space Grotesk"; color: #1b1029; background: linear-gradient(135deg, var(--purple), var(--pink)); margin-bottom: 24px; }
+    .hero-card h3 { margin: 0 0 7px; font-size: 1.5rem; }
+    .hero-card p { font-size: .95rem; margin: 0; }
+    .mini-line { height: 1px; background: var(--line); margin: 23px 0; }
+    .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .quick strong { display: block; color: var(--pink); font: 600 1.35rem "Space Grotesk"; }
+    .quick span { color: var(--muted); font-size: .82rem; }
+    section { padding: 76px 0; }
+    .section-head { margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; margin: 8px 0 10px; }
+    .section-head p { color: var(--muted); margin: 0; max-width: 700px; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+    .panel, .card { background: rgba(23,17,36,.86); border: 1px solid var(--line); border-radius: 20px; padding: 25px; }
+    .panel p { color: var(--muted); margin: 0; }
+    .facts { display: grid; gap: 13px; }
+    .fact { display: flex; justify-content: space-between; gap: 15px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .fact:last-child { border: 0; padding: 0; }
+    .fact span { color: var(--muted); }
+    .fact strong { text-align: right; font-weight: 600; }
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .skill h3 { font-size: 1.05rem; margin: 0 0 13px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-size: .83rem; color: #e9ddff; background: rgba(167,139,250,.12); border: 1px solid rgba(167,139,250,.2); padding: 6px 10px; border-radius: 999px; }
+    .timeline { border-left: 1px solid rgba(167,139,250,.45); margin-left: 8px; padding-left: 25px; }
+    .timeline-item { position: relative; padding: 0 0 27px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item:before { content: ""; position: absolute; left: -31px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 0 5px rgba(167,139,250,.13); }
+    .timeline-item h3 { margin: 0 0 5px; font-size: 1.12rem; }
+    .timeline-item .meta { color: var(--pink); font-size: .88rem; margin-bottom: 6px; }
+    .timeline-item p { color: var(--muted); margin: 0; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .project { display: flex; flex-direction: column; min-height: 230px; }
+    .project .number { color: var(--pink); font: 700 .85rem "Space Grotesk"; letter-spacing: .12em; }
+    .project h3 { font-size: 1.3rem; margin: 10px 0; }
+    .project p { color: var(--muted); margin: 0 0 18px; }
+    .project .tags { margin-top: auto; }
+    .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+    .cert { display: flex; gap: 14px; align-items: flex-start; }
+    .cert-icon { flex: 0 0 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; color: var(--pink); background: rgba(167,139,250,.15); font-size: 1.1rem; }
+    .cert strong { display: block; line-height: 1.4; }
+    .cert span { display: block; color: var(--muted); font-size: .88rem; margin-top: 4px; }
+    .contact { text-align: center; padding: 48px 28px; background: linear-gradient(135deg, rgba(124,58,237,.22), rgba(233,168,255,.08)); border: 1px solid var(--line); border-radius: 26px; }
+    .contact h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 10px 0; }
+    .contact p { color: var(--muted); }
+    .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 25px; color: var(--pink); font-weight: 600; }
+    footer { padding: 27px 0; text-align: center; color: #8e829f; font-size: .85rem; border-top: 1px solid var(--line); }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 70px 0; gap: 32px; }
+      .hero-card { max-width: 500px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .navlinks { gap: 13px; font-size: .82rem; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 30px, var(--max)); }
+      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; gap: 10px; }
+      .navlinks { width: 100%; overflow-x: auto; padding-bottom: 4px; }
+      .navlinks a { white-space: nowrap; }
+      .skills, .project-grid, .cert-grid { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      h1 { font-size: 3.25rem; }
+      .fact { flex-direction: column; gap: 2px; }
+      .fact strong { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">RAMYA<span>.</span></a>
+    <div class="navlinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#education">Education</a>
+      <a href="#projects">Projects</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">Computer Science &amp; Engineering · 2027</div>
+        <h1>Hi, I'm<br><span>Ramya V.</span></h1>
+        <p>A motivated Computer Science and Engineering student with a strong interest in software development and technology. I enjoy learning, solving problems, and building practical applications using programming and web technologies.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work ↗</a>
+          <a class="btn" href="mailto:rr392893@gmail.com">Get in touch</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="avatar">RV</div>
+        <h3>Aspiring Software Developer</h3>
+        <p>Focused on Java, web development, databases, and continuous learning.</p>
+        <div class="mini-line"></div>
+        <div class="quick">
+          <div><strong>2027</strong><span>Graduation year</span></div>
+          <div><strong>4</strong><span>Academic projects</span></div>
+          <div><strong>Java</strong><span>Core interest</span></div>
+          <div><strong>TN, India</strong><span>Based in</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="section-head"><div class="eyebrow">A little about me</div><h2>Building skills. Creating solutions.</h2><p>Curious by nature, committed to learning, and ready to contribute to a collaborative technology team.</p></div>
+      <div class="about-grid">
+        <div class="panel"><p>I am pursuing a B.E. in Computer Science and Engineering at Mahendra Engineering College for Women. My interests include software development, web technologies, and database-driven applications. Through academic projects and certifications, I have developed a foundation in Java, Python, front-end technologies, and SQL. I am looking for an entry-level opportunity where I can apply my skills, gain practical experience, and grow as a software professional.</p></div>
+        <div class="panel facts">
+          <div class="fact"><span>Location</span><strong>Tirupattur, Tamil Nadu</strong></div>
+          <div class="fact"><span>Degree</span><strong>B.E. Computer Science</strong></div>
+          <div class="fact"><span>Graduation</span><strong>2027</strong></div>
+          <div class="fact"><span>Languages</span><strong>Tamil, English</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head"><div class="eyebrow">What I work with</div><h2>Technical skills</h2><p>Technologies and tools listed in my current resume.</p></div>
+      <div class="skills">
+        <div class="card skill"><h3>Web Development</h3><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></div>
+        <div class="card skill"><h3>Programming</h3><div class="tags"><span class="tag">Core Java</span><span class="tag">Advanced Java</span></div></div>
+        <div class="card skill"><h3>Database</h3><div class="tags"><span class="tag">MySQL</span></div></div>
+        <div class="card skill"><h3>Tools</h3><div class="tags"><span class="tag">Eclipse IDE</span><span class="tag">VS Code</span><span class="tag">pgAdmin</span><span class="tag">GitHub</span></div></div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-head"><div class="eyebrow">My academic journey</div><h2>Education</h2></div>
+      <div class="panel timeline">
+        <div class="timeline-item">
+          <h3>Mahendra Engineering College for Women</h3>
+          <div class="meta">2023 – 2027 · Namakkal, Tamil Nadu</div>
+          <p>B.E. Computer Science and Engineering<br>CGPA: 82.3 (as listed in my resume)</p>
+        </div>
+        <div class="timeline-item">
+          <h3>Government Higher Secondary School</h3>
+          <div class="meta">Completed in 2023 · Patehur, Tamil Nadu</div>
+          <p>Higher Secondary Education · Percentage: 82.5%</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head"><div class="eyebrow">Selected academic work</div><h2>Projects</h2><p>Practical applications developed as part of my learning journey.</p></div>
+      <div class="project-grid">
+        <article class="card project"><div class="number">01 / WEB APPLICATION</div><h3>Smart Food Waste Management System</h3><p>A web platform built with HTML, CSS, and Python to connect food donors with individuals and organizations. Includes surplus food listing, donor/receiver coordination, and impact tracking.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Python</span></div></article>
+        <article class="card project"><div class="number">02 / AI-POWERED APPLICATION</div><h3>MindGrow App</h3><p>An AI-powered application that analyzes facial emotions to identify potential mental health risks and provide supportive recommendations, promoting early awareness through data-driven insights.</p><div class="tags"><span class="tag">AI</span><span class="tag">Facial Emotion Analysis</span></div></article>
+        <article class="card project"><div class="number">03 / JAVA APPLICATION</div><h3>ATM Management System</h3><p>A console-based ATM application using Java, implementing core banking operations including balance inquiry, deposit, withdrawal, and exit functionality.</p><div class="tags"><span class="tag">Java</span><span class="tag">Console Application</span></div></article>
+        <article class="card project"><div class="number">04 / DATABASE APPLICATION</div><h3>Student Database Management System</h3><p>A Java-based application to manage student records and perform database operations such as adding, updating, deleting, and retrieving student information using Hibernate/JPA and SQL.</p><div class="tags"><span class="tag">Java</span><span class="tag">Hibernate/JPA</span><span class="tag">SQL</span></div></article>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="section-head"><div class="eyebrow">Learning beyond the classroom</div><h2>Certifications &amp; training</h2></div>
+      <div class="cert-grid">
+        <div class="card cert"><div class="cert-icon">✦</div><div><strong>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</strong><span>Oracle</span></div></div>
+        <div class="card cert"><div class="cert-icon">⌁</div><div><strong>Internet of Things</strong><span>Certification</span></div></div>
+        <div class="card cert"><div class="cert-icon">▦</div><div><strong>30 Days Masterclass in Data Analytics / Data Analytics Program</strong><span>NoviTech R&amp;D Pvt. Ltd.</span></div></div>
+        <div class="card cert"><div class="cert-icon">⌘</div><div><strong>Web Development Certificate</strong><span>MAKE VISION</span></div></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div class="eyebrow">Let's connect</div>
+        <h2>Have an opportunity in mind?</h2>
+        <p>I am interested in entry-level opportunities in the IT industry. Feel free to connect with me.</p>
+        <div class="actions" style="justify-content:center">
+          <a class="btn primary" href="mailto:rr392893@gmail.com">Email Ramya</a>
+          <a class="btn" href="tel:+918438439561">Call</a>
+        </div>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/ramya-37700a2a6" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/RamyaV-project" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://leetcode.com/u/RamyaV" target="_blank" rel="noopener">LeetCode ↗</a>
+        </div>
+        <p style="font-size:.88rem;margin-top:20px">Tirupattur, Tamil Nadu, India · +91 8438439561</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>© 2026 Ramya V · Designed with purpose and purple.</footer>
+</body>
+</html>
